@@ -1,0 +1,14 @@
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\bin\Debug\net8.0\JogoFavorito.exe
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\bin\Debug\net8.0\JogoFavorito.deps.json
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\bin\Debug\net8.0\JogoFavorito.runtimeconfig.json
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\bin\Debug\net8.0\JogoFavorito.dll
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\bin\Debug\net8.0\JogoFavorito.pdb
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\obj\Debug\net8.0\JogoFavorito.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\obj\Debug\net8.0\JogoFavorito.AssemblyInfoInputs.cache
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\obj\Debug\net8.0\JogoFavorito.AssemblyInfo.cs
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\obj\Debug\net8.0\JogoFavorito.csproj.CoreCompileInputs.cache
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\obj\Debug\net8.0\JogoFavorito.dll
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\obj\Debug\net8.0\refint\JogoFavorito.dll
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\obj\Debug\net8.0\JogoFavorito.pdb
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\obj\Debug\net8.0\JogoFavorito.genruntimeconfig.cache
+C:\Users\Nitro V15\source\repos\JogoFavorito\JogoFavorito\obj\Debug\net8.0\ref\JogoFavorito.dll

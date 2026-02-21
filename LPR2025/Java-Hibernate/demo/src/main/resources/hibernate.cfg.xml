@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!-- Arquivo de configuração do Hibernate -->
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- URL do banco MySQL -->
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/teste_hibernate
+        </property>
+
+        <!-- Usuário do MySQL -->
+        <property name="hibernate.connection.username">root</property>
+
+        <!-- Senha do MySQL -->
+        <property name="hibernate.connection.password">Marcelo15072019!</property>
+
+        <!-- Driver JDBC utilizado -->
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <!-- Dialeto SQL específico do MySQL -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQLDialect
+        </property>
+
+        <!-- Faz o Hibernate criar/atualizar as tabelas automaticamente -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Mostra os comandos SQL no console -->
+        <property name="hibernate.show_sql">true</property>
+
+        <!-- Classe que o Hibernate deve mapear -->
+        <mapping class="com.example.Usuario"/>
+
+    </session-factory>
+</hibernate-configuration>

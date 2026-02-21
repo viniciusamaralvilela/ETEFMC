@@ -1,0 +1,14 @@
+﻿using JogoFavorito;
+Console.WriteLine("Escolha um dos três persoangens de GTA V para realizar uma missão.");
+Console.WriteLine("1 - Franklin");
+Console.WriteLine("2 - Michael");
+Console.WriteLine("3 - Trevor");
+int personagem = int.Parse(Console.ReadLine()!);
+Personagem p = new Personagem();
+p.personagem = personagem;
+p.Decidir();
+string name = p.Nome;
+Itens i = new Itens();
+string item = i.itemSelecionado(name);
+Missao m = new Missao();
+m.missaocumprida(name, item);

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Erro 404 — Jogo da Cobrinha</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #111827, #0f766e);
+      color: #f3f4f6;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #22d3ee;
+    }
+    p {
+      color: #d1d5db;
+      margin-bottom: 20px;
+    }
+    canvas {
+      background: #0f172a;
+      border: 3px solid #22d3ee;
+      border-radius: 10px;
+    }
+    button {
+      margin-top: 20px;
+      background-color: #22d3ee;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: #111827;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>Erro 404 😅</h1>
+  <p>Ops! Página não encontrada... que tal jogar um pouco?</p>
+  <canvas id="snakeGame" width="400" height="400"></canvas>
+  <button onclick="window.location.href='/'">Voltar para o Início</button>
+
+  <script>
+    const canvas = document.getElementById('snakeGame');
+    const ctx = canvas.getContext('2d');
+
+    const box = 20;
+    let snake = [];
+    snake[0] = { x: 9 * box, y: 10 * box };
+
+    let food = {
+      x: Math.floor(Math.random() * 19 + 1) * box,
+      y: Math.floor(Math.random() * 19 + 1) * box
+    };
+
+    let direction;
+    let score = 0;
+
+    document.addEventListener('keydown', setDirection);
+
+    function setDirection(event) {
+      const key = event.key.toLowerCase();
+      if ((key === 'a' || key === 'arrowleft') && direction !== 'RIGHT') direction = 'LEFT';
+      else if ((key === 'w' || key === 'arrowup') && direction !== 'DOWN') direction = 'UP';
+      else if ((key === 'd' || key === 'arrowright') && direction !== 'LEFT') direction = 'RIGHT';
+      else if ((key === 's' || key === 'arrowdown') && direction !== 'UP') direction = 'DOWN';
+    }
+
+    function drawGame() {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 400, 400);
+
+      for (let i = 0; i < snake.length; i++) {
+        ctx.fillStyle = i === 0 ? '#22d3ee' : '#0ea5e9';
+        ctx.fillRect(snake[i].x, snake[i].y, box, box);
+
+        ctx.strokeStyle = '#0f766e';
+        ctx.strokeRect(snake[i].x, snake[i].y, box, box);
+      }
+
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(food.x, food.y, box, box);
+
+      let snakeX = snake[0].x;
+      let snakeY = snake[0].y;
+
+      if (direction === 'LEFT') snakeX -= box;
+      if (direction === 'UP') snakeY -= box;
+      if (direction === 'RIGHT') snakeX += box;
+      if (direction === 'DOWN') snakeY += box;
+
+      if (snakeX === food.x && snakeY === food.y) {
+        score++;
+        food = {
+          x: Math.floor(Math.random() * 19 + 1) * box,
+          y: Math.floor(Math.random() * 19 + 1) * box
+        };
+      } else {
+        snake.pop();
+      }
+
+      let newHead = { x: snakeX, y: snakeY };
+
+      if (snakeX < 0 || snakeX >= 400 || snakeY < 0 || snakeY >= 400 || collision(newHead, snake)) {
+        clearInterval(game);
+        ctx.fillStyle = '#ef4444';
+        ctx.font = '30px Arial';
+        ctx.fillText('Game Over!', 120, 200);
+        ctx.font = '20px Arial';
+        ctx.fillText('Pontuação: ' + score, 145, 240);
+        return;
+      }
+
+      snake.unshift(newHead);
+
+      ctx.fillStyle = '#e5e7eb';
+      ctx.font = '16px Arial';
+      ctx.fillText('Pontuação: ' + score, 10, 390);
+    }
+
+    function collision(head, array) {
+      for (let i = 0; i < array.length; i++) {
+        if (head.x === array[i].x && head.y === array[i].y) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    const game = setInterval(drawGame, 100);
+  </script>
+</body>
+</html>
